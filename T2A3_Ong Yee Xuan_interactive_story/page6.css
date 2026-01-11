@@ -1,0 +1,1046 @@
+/* ======================
+   GLOBAL / BASE
+====================== */
+
+/* Basic body styles */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f0f0f0;
+  font-family: sans-serif;
+}
+
+/* Flipbook container */
+.flipbook-container {
+  width: 960px;
+  height: 540px;
+  background: linear-gradient(140deg,
+    #9ac6f3 0%,
+    #fdbae8 25%,
+    #d182b8 55%,
+    #fdbae8 75%,
+    #feffcf 100%
+  );
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+
+
+/* Flipbook base (the "book") */
+.flipbook {
+  width: 80%;
+  height: 90%;
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Pages */
+.page {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 25%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+  transform-origin: center;
+}
+
+/* Cover pages */
+.page.cover {
+  background: #feffcf;
+  z-index: 10;
+}
+
+/* Inside pages */
+.page.inside {
+  background: #ffffff;
+  z-index: 5;
+}
+
+/* Layout helpers for spreads */
+.page.left-page {
+  left: 0%;
+}
+
+.page.right-page {
+  left: 50%;
+}
+
+.page.single-page {
+  /* uses default left: 25% */
+}
+
+/* ======================
+   FRONT COVER
+====================== */
+
+/* Tiny rectangle on front cover */
+.cover-rectangle {
+  width: 310px;
+  height: 160px;
+  background-color: #9ac6f3;
+  position: absolute;
+  top: 150px;
+  left: 40px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* COVER-ONLY ELEMENTS */
+
+.my-image {
+  position: absolute;
+  top: 270px;
+  left: 200px;
+  width: 170px;
+  height: 170px;
+  z-index: 200;
+  transform: rotate(15deg);
+}
+
+.spiky-bubble {
+  position: absolute;
+  top: 270px;
+  left: 10px;
+  display: inline-block;
+  width: 120px;
+  height: 90px;
+  background: #ffe066;
+  color: #d182b8;
+  padding: 40px 0px 20px 40px;
+  font-family: "Comic Sans MS", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 205;
+  transform: rotate(-5deg);
+  clip-path: polygon(
+    50% 0%,
+    60% 15%,
+    75% 10%,
+    70% 25%,
+    85% 35%,
+    70% 40%,
+    75% 55%,
+    60% 50%,
+    50% 65%,
+    40% 50%,
+    25% 55%,
+    30% 40%,
+    15% 35%,
+    30% 25%,
+    25% 10%,
+    40% 15%
+  );
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.spiky-bubble p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.1;
+  position: relative;
+  top: 1px;
+  left: -20px;
+}
+
+/* WASHI + TITLE */
+
+.washi-tape {
+  position: relative;
+  top: -140px;
+  left: -80px;
+  display: inline-block;
+  width: 70px;
+  padding: 22px 45px;
+  font-size: 22px;
+  font-family: "Comic Sans MS", sans-serif;
+  color: #4a4a4a;
+  background: rgba(189, 230, 255, 0.45);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.15) 0px,
+      rgba(255, 255, 255, 0.15) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  transform: rotate(-20deg);
+}
+
+.bubble-text {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  color: #feffcf;
+  font-family: "Comic Sans MS", "Chalkboard", sans-serif;
+  font-weight: bold;
+  font-size: 1.8rem;
+  text-align: center;
+  line-height: 1.5;
+  border-radius: 12px;
+  letter-spacing: 1px;
+  text-shadow:
+    2px 2px 3px #fff7,
+    1px 1px 2px #ff9de5;
+  transform: rotate(-1deg);
+}
+
+/* Music notes */
+.music-notes-container {
+  position: absolute;
+  top: -17px;
+  left: 180px;
+  width: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: 5;
+  transform: rotate(7deg);
+}
+
+.note {
+  width: 22px;
+  height: 22px;
+  color: #fdbae8;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.note:nth-child(2) { animation-delay: 0.2s; }
+.note:nth-child(3) { animation-delay: 0.4s; }
+.note:nth-child(4) { animation-delay: 0.6s; }
+.note:nth-child(5) { animation-delay: 0.8s; }
+.note:nth-child(6) { animation-delay: 1s; }
+.note:nth-child(7) { animation-delay: 1.2s; }
+.note:nth-child(8) { animation-delay: 1.4s; }
+.note:nth-child(9) { animation-delay: 1.6s; }
+.note:nth-child(10){ animation-delay: 1.8s; }
+
+@keyframes float {
+  0%   { transform: translateY(0) rotate(0deg); }
+  50%  { transform: translateY(-12px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(-10deg); }
+}
+
+/* ======================
+   NAV BUTTONS
+====================== */
+
+.flip-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-weight: bold;
+  color: #333;
+  user-select: none;
+  z-index: 50;
+}
+
+#prevBtn { left: 10px; }
+#nextBtn { right: 10px; }
+
+.flip-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* force arrow icons even if button has no text */
+#prevBtn::before {
+  content: "‹";
+}
+
+#nextBtn::before {
+  content: "›";
+}
+
+/* ======================
+   METAL RING BOOK SPINE
+====================== */
+
+.book-spine.metal {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 36px;
+  /* Always sit in the middle of the flipbook */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  z-index: 100;              /* make sure it is above pages */
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 16px,
+      #8e8e8e 17px,
+      #f5f5f5 19px,
+      #8e8e8e 21px,
+      transparent 22px,
+      transparent 38px
+    ),
+    linear-gradient(to right, #6f6f6f, #fdfdfd, #9a9a9a);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 6px rgba(255, 255, 255, 0.8),
+    inset 0 0 14px rgba(0, 0, 0, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+
+}
+
+/* You can KEEP this if you like, but it's optional */
+.book-spine.metal.closed {
+  width: 36px;
+}
+
+.book-spine.metal {
+  transition: none !important;
+  /* rest of your metal look */
+}
+
+/* ======================
+   FLIP ANIMATIONS
+====================== */
+
+.page.left-page.flip-next {
+  transform-origin: right center;
+  animation: flipInNextLeft 0.6s ease forwards;
+}
+
+.page.right-page.flip-next {
+  transform-origin: left center;
+  animation: flipInNextRight 0.6s ease forwards;
+}
+
+.page.left-page.flip-prev {
+  transform-origin: right center;
+  animation: flipInPrevLeft 0.6s ease forwards;
+}
+
+.page.right-page.flip-prev {
+  transform-origin: left center;
+  animation: flipInPrevRight 0.6s ease forwards;
+}
+
+.page.single-page.flip-next {
+  transform-origin: left center;
+  animation: flipCoverNext 0.6s ease forwards;
+}
+
+.page.single-page.flip-prev {
+  transform-origin: right center;
+  animation: flipCoverPrev 0.6s ease forwards;
+}
+
+@keyframes flipInNextLeft {
+  from { transform: rotateY(60deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+@keyframes flipInNextRight {
+  from { transform: rotateY(-60deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+@keyframes flipInPrevLeft {
+  from { transform: rotateY(-60deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+@keyframes flipInPrevRight {
+  from { transform: rotateY(60deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+@keyframes flipCoverNext {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(-120deg); opacity: 0; }
+}
+
+@keyframes flipCoverPrev {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(120deg); opacity: 0; }
+}
+
+/* ======================
+   PAGE CONTENT BASE
+====================== */
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  padding: 32px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #5b3374;
+  transform: translateY(-20%);
+}
+
+.page-header .tagline,
+.tagline {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  color: #d182b8;
+}
+
+/* Generic page layout helpers */
+.page-layout {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.page-layout.two-columns {
+  justify-content: space-between;
+}
+
+.page-layout.three-cards {
+  justify-content: space-between;
+}
+
+/* Columns */
+.page-column {
+  flex: 1;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* Cute list styling (generic) */
+.cute-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.cute-list li {
+  margin-bottom: 4px;
+}
+
+.cute-list li::before {
+  content: "★";
+  margin-right: 6px;
+  font-size: 0.8rem;
+  color: #f6b4e0;
+}
+
+/* Sticky note base style (generic if needed) */
+.sticky-note {
+  background: #fff7c2;
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2deg);
+  position: relative;
+}
+
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 30%;
+  width: 40px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.sticky-note h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #c05a7d;
+}
+
+/* Generic mini-card title tweak */
+.mini-card h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  width: 150px;
+  color: #c05a7d;
+}
+
+/* Background tints per page */
+.page-2 {
+  background: linear-gradient(135deg, #f5fbff, #fff3fa);
+}
+
+.page-3 {
+  background: linear-gradient(135deg, #f9fff5, #fef3ff);
+}
+
+.page-4 {
+  background: linear-gradient(135deg, #fffdf5, #ffeefd);
+}
+
+/* ======================
+   PAGE 1 – GENERATIVE AI
+====================== */
+
+.page-1 {
+  background: linear-gradient(135deg, #fffaf5, #ffeefc);
+}
+
+.page-content.page-1 {
+  padding: 18px 32px 20px;
+  gap: 6px;
+}
+
+.page-1 .big-question {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  color: #5b3374;
+}
+
+.page-1 .big-subcopy {
+  margin: 0 0 6px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #444;
+  max-width: 95%;
+}
+
+.page-1 .mini-title {
+  margin: 4px 0 2px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #5b3374;
+}
+
+.page-1 .types-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.page-1 .types-list li {
+  margin-bottom: 6px;
+}
+
+.page-1 .types-list li::before {
+  content: "★ ";
+  font-size: 0.8rem;
+  color: #d182b8;
+}
+
+/* ======================
+   PAGE 2 – DANGERS NOTES
+====================== */
+
+/* ===========================
+   PAGE 2 — STICKY NOTE HOVER POP
+   =========================== */
+
+.page-2 .page-extra-note {
+  background: #fff4d3;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px dashed #d182b8;
+  display: inline-block;
+  font-family: "Comic Sans MS", sans-serif;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  margin-right: 6px;
+  position: relative;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  transition: transform 0.25s cubic-bezier(.22,1.28,.52,1), box-shadow 0.2s ease;
+}
+
+/* scrapbook tilt alternate */
+.page-2 .page-extra-note:nth-child(odd) {
+  transform: rotate(-2.2deg);
+}
+
+.page-2 .page-extra-note:nth-child(even) {
+  transform: rotate(1.8deg);
+}
+
+/* hover pop for full yellow sticky */
+.page-2 .page-extra-note:hover {
+  transform: translateY(-3px) scale(1.05) rotate(0deg);
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(209,130,184,0.25);
+  z-index: 2;
+}
+
+/* washi tape (peeks at top) */
+.page-2 .page-extra-note::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 22%;
+  width: 50px;
+  height: 16px;
+  border-radius: 5px;
+  background-image: linear-gradient(
+    120deg,
+    rgba(255,190,210,0.9),
+    rgba(255,245,200,0.9),
+    rgba(195,230,255,0.9)
+  );
+  box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+  transform: rotate(-6deg);
+  opacity: 0.95;
+
+  /* IMPORTANT: let cursor pass through */
+  pointer-events: none;
+}
+
+/* sparkle when hovering sticky */
+.page-2 .page-extra-note:hover::after {
+  animation: sparkle-pop 0.5s ease;
+}
+
+/* sparkle animation */
+@keyframes sparkle-pop {
+  0%   { opacity: 0.6; transform: rotate(-6deg) scale(0.95); }
+  70%  { opacity: 1;   transform: rotate(-6deg) scale(1.2); }
+  100% { opacity: 0.95; transform: rotate(-6deg) scale(1); }
+}
+
+.page-2 .warning-sticker {
+  background: #ffe661;
+  border: 2px dashed black;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: inline-block;
+  border-radius: 6px;
+  transform: rotate(2deg);
+  font-family: "Comic Sans MS", sans-serif;
+  margin-bottom: 20px;
+  margin-left: 130px;
+}
+
+.page-footer-note {
+  font-size: 1.4rem;
+  color: #5b3374;
+  width: 310px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* ===============================
+   PAGE 3 – CUTE RISK GUIDE (2 ROWS)
+   =============================== */
+
+.page-3 {
+  background: radial-gradient(circle at top left, #fffaf5 0%, #ffeefd 40%, #f9fff5 100%);
+}
+
+.page-content.page-3 {
+  padding: 16px 20px 14px;
+  gap: 8px;
+}
+
+/* Header / tagline for page 3 */
+.page-3 .page-header h2 {
+  font-size: 1.1rem;
+  color: #6b3b88;
+  margin: 0 0 2px;
+  transform: none;
+}
+
+.page-3 .tagline {
+  font-size: 0.8rem;
+  color: #d182b8;
+}
+
+/* two stacked rows */
+.page-3 .page-layout.top-row,
+.page-3 .page-layout.bottom-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.page-3 .page-layout.top-row {
+  margin-bottom: 8px;
+}
+
+/* base mini-card for page 3 */
+.page-3 .mini-card {
+  flex: 1;
+  background: #fffdfd;
+  border-radius: 14px;
+  padding: 10px 10px 8px;
+  box-shadow:
+    0 6px 12px rgba(0,0,0,0.07),
+    0 0 0 1px rgba(209,130,184,0.14);
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0) rotate(-1deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* washi strip on top of each card */
+.page-3 .mini-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 22%;
+  width: 56px;
+  height: 16px;
+  border-radius: 6px;
+  background-image: linear-gradient(
+    120deg,
+    rgba(255,190,210,0.95),
+    rgba(255,245,200,0.95),
+    rgba(195,230,255,0.95)
+  );
+  box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+  transform: rotate(-7deg);
+  opacity: 0.95;
+}
+
+/* scrapbook tilt alternates */
+.page-3 .top-row .mini-card:nth-child(1),
+.page-3 .bottom-row .mini-card:nth-child(1) {
+  transform: rotate(-1.2deg);
+}
+
+.page-3 .top-row .mini-card:nth-child(2),
+.page-3 .bottom-row .mini-card:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.page-3 .top-row .mini-card:nth-child(3) {
+  transform: rotate(-0.8deg);
+}
+
+/* hover boop */
+.page-3 .mini-card:hover {
+  transform: translateY(-3px) rotate(0deg);
+  box-shadow:
+    0 9px 16px rgba(0,0,0,0.12),
+    0 0 0 1px rgba(209,130,184,0.22);
+}
+
+/* Titles inside page 3 cards */
+.page-3 .mini-card h4 {
+  margin: 6px 0 4px;
+  font-size: 0.8rem;
+  color: #7b418f;
+}
+
+/* Text inside page 3 cards */
+.page-3 .mini-card p,
+.page-3 .cute-list li {
+  margin: 2px 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #444;
+}
+
+/* Optional cute list tweak inside page 3 */
+.page-3 .cute-list {
+  list-style: none;
+  padding: 0;
+  margin: 2px 0 0;
+}
+
+.page-3 .cute-list li::before {
+  content: "★";
+  margin-right: 4px;
+  font-size: 0.7rem;
+  color: #f29acb;
+}
+
+/* ===============================
+   PAGE 4 – CUTE PROMPTING GUIDE
+   =============================== */
+
+/* ===============================
+   PAGE 4 – CUTE PROMPTING GUIDE
+   (inspired by Page 3 mini-cards)
+   =============================== */
+
+.page-4 {
+  background: radial-gradient(circle at top right, #fffaf5 0%, #ffeefd 40%, #fffdf5 100%);
+}
+
+.page-content.page-4 {
+  padding: 16px 20px 14px;
+  gap: 8px;
+}
+
+/* header + tagline */
+.page-4 .page-header h2 {
+  font-size: 1.1rem;
+  color: #6b3b88;
+  margin: 0 0 2px;
+  transform: none;
+}
+
+.page-4 .tagline {
+  font-size: 0.82rem;
+  color: #d182b8;
+}
+
+/* two-card layout */
+.page-4 .page-layout {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* each column works like a big mini-card */
+.page-4 .page-column {
+  flex: 1;
+  background: #fffdfd;
+  border-radius: 14px;
+  padding: 10px 10px 8px;
+  box-shadow:
+    0 6px 12px rgba(0,0,0,0.07),
+    0 0 0 1px rgba(209,130,184,0.14);
+  position: relative;
+  overflow: hidden;
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* washi strip on top (like page 3) */
+.page-4 .page-column::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 24%;
+  width: 70px;
+  height: 18px;
+  border-radius: 6px;
+  background-image: linear-gradient(
+    120deg,
+    rgba(255,190,210,0.95),
+    rgba(255,245,200,0.95),
+    rgba(195,230,255,0.95)
+  );
+  box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+  transform: rotate(-7deg);
+  opacity: 0.95;
+}
+
+/* alternate slight tilt so it feels scrapbook-y */
+.page-4 .page-column:nth-child(1) {
+  transform: rotate(-1.2deg);
+}
+
+.page-4 .page-column:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+/* hover boop */
+.page-4 .page-column:hover {
+  transform: translateY(-3px) rotate(0deg);
+  box-shadow:
+    0 9px 16px rgba(0,0,0,0.12),
+    0 0 0 1px rgba(209,130,184,0.22);
+}
+
+/* titles inside each card */
+.page-4 .page-column h3 {
+  margin: 6px 0 4px;
+  font-size: 0.85rem;
+  color: #7b418f;
+}
+
+/* LEFT: checklist text – smaller so it fits */
+.page-4 .lined-paper ol {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #444;
+}
+
+.page-4 .lined-paper li {
+  margin-bottom: 4px;
+}
+
+/* RIGHT: starter prompts list */
+.page-4 .doodle-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #443;
+}
+
+.page-4 .doodle-list li {
+  margin-bottom: 4px;
+}
+
+/* remove any old max-height crop for page 4 columns */
+.page-4 .page-layout .page-column {
+  max-height: none;
+  overflow: visible;
+}
+
+.back-cover-credits {
+  background: linear-gradient(135deg, #fffaf5, #ffeefd);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  font-family: "Comic Sans MS", sans-serif;
+  text-align: center;
+}
+
+.back-cover-credits .credits-title {
+  font-size: 1.2rem;
+  color: #7b418f;
+  font-weight: bold;
+}
+
+.back-cover-credits .credits-sub {
+  font-size: 0.85rem;
+  color: #d182b8;
+}
+
+.back-cover-credits .credit-note {
+  font-size: 0.75rem;
+  color: #7b418f;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.back-cover-next-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 28px;
+  border-radius: 999px;
+  border: none;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+  font-family: inherit;
+  color: #ffffff;
+  background: #d182b8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.back-cover-next-btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  background: #a85e91;
+}
+
+/* ======================
+   Sparkle effect
+====================== */
+.star {
+    position: absolute;
+    font-size: 50px;
+    color: rgb(244, 215, 51);
+    pointer-events: none;
+
+    transform: translate(-50%, -50%) scale(1);
+    animation: sparkle 2.2s ease-out forwards;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2) translateY(-30px);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

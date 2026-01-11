@@ -1,0 +1,145 @@
+/* ======================
+   Base layout
+====================== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ======================
+   Background (16:9)
+====================== */
+.bg-wrapper {
+    width: 960px;
+    height: 540px;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    background: url("images/page 1.jpeg") no-repeat center;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ======================
+   Font
+====================== */
+@font-face {
+    font-family: "SouvenirDemi";
+    src: url("font/Souvenir Demi.ttf") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* ======================
+   Button
+====================== */
+.action-button {
+    position: absolute;
+    bottom: 230px;
+    left: 60px;
+
+    padding: 24px 38px;
+
+    background-color: #d182b8;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: "SouvenirDemi", serif;
+
+    border-radius: 16px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+    z-index: 999;
+}
+
+.action-button:hover {
+    transform: scale(1.08);
+    background-color: #8a4e74;
+}
+
+.action-button:active {
+    transform: scale(0.96);
+}
+
+/* ======================
+   Sparkle effect
+====================== */
+.star {
+    position: absolute;
+    font-size: 50px;
+    color: rgb(244, 215, 51);
+    pointer-events: none;
+
+    transform: translate(-50%, -50%) scale(1);
+    animation: sparkle 2.2s ease-out forwards;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2) translateY(-30px);
+    }
+}
+
+/* ======================
+   Tablet & mobile
+====================== */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .bg-wrapper {
+        width: 90vw;
+        height: auto;
+    }
+
+    .action-button {
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 18px 28px;
+        font-size: 1rem;
+    }
+}
+
+/* ======================
+   Portrait warning
+====================== */
+@media (orientation: portrait) and (max-width: 768px) {
+    body::before {
+        content: "Rotate your device for the best experience!";
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 1.5rem;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 20px 30px;
+        border-radius: 12px;
+        text-align: center;
+        z-index: 1000;
+    }
+
+    .bg-wrapper,
+    .action-button {
+        display: none;
+    }
+}
+
+

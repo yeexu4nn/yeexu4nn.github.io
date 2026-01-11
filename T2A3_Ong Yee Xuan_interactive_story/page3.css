@@ -1,0 +1,295 @@
+/* Reset */
+body,
+html {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  font-family: sans-serif;
+}
+
+.container {
+  position: relative;
+  width: 960px;
+  height: 540px;
+  overflow: hidden;
+}
+
+/* ======================
+   STRONG SUSPENSE SHAKE
+====================== */
+.container.shake {
+  animation: suspenseShake 0.9s cubic-bezier(.36, .07, .19, .97);
+}
+
+@keyframes suspenseShake {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-14px, 10px); }
+  20%  { transform: translate(14px, -10px); }
+  30%  { transform: translate(-12px, 8px); }
+  40%  { transform: translate(12px, -8px); }
+  60%  { transform: translate(-8px, 6px); }
+  80%  { transform: translate(8px, -6px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ======================
+   TRIANGLE TRANSITION
+====================== */
+.triangle-transition {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.tri {
+  position: absolute;
+  transition: all 0.45s ease;
+}
+
+/* LEFT TRIANGLE */
+.tri.left {
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+  background: #fdbae8;
+}
+
+/* RIGHT TRIANGLE */
+.tri.right {
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  background: #fdbae8;
+}
+
+/* TOP TRIANGLE */
+.tri.top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  background: #d182b8;
+}
+
+/* BOTTOM TRIANGLE */
+.tri.bottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  background: #d182b8;
+}
+
+/* OPEN STATE */
+.triangle-transition.open .left   { left: -50%; }
+.triangle-transition.open .right  { right: -50%; }
+.triangle-transition.open .top    { top: -50%; }
+.triangle-transition.open .bottom { bottom: -50%; }
+
+/* ======================
+   CAMERA FLASH
+====================== */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fffbe8;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.flash.active {
+  animation: flashAnimation 0.3s ease forwards;
+}
+
+@keyframes flashAnimation {
+  0%   { opacity: 1; }
+  40%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ======================
+   WALL BACKGROUND
+====================== */
+.wall {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #9ac6f3 0 80px,
+    #feffcf 80px 160px
+  );
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ======================
+   POLAROID
+====================== */
+.polaroid {
+  position: absolute;
+  top: 50%;
+  width: 320px;
+  background: #d182b8;
+  padding: 20px 20px 40px 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  border: 4px solid #fff;
+  transform: translateY(-50%) rotate(-360deg);
+}
+
+.polaroid.left {
+  left: 7%;
+}
+
+.photo-square {
+  width: 100%;
+  height: 300px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 2px solid #ccc;
+}
+
+.photo-square img {
+  transform: scale(1.05) scale(1.17) translateY(10px);  /* scale bigger + move down */
+  transform-origin: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.caption {
+  margin-top: 30px;
+  font-weight: normal;
+  color: #Feffcf;
+  font-family: 'VT323', monospace;
+  font-size: 32px;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 #505050;
+}
+
+/* ======================
+   RIGHT RECTANGLE & TEXT
+====================== */
+.rounded-rect {
+  position: absolute;
+  top: 50%;
+  width: 430px;
+  height: 430px;
+  background: #d182b8;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-50%);
+}
+
+.rounded-rect.right {
+  left: 52%;
+  transform: translate(-10%, -50%);
+}
+
+/* Text inside right rectangle */
+.rounded-rect.right .info-text {
+  padding: 20px;
+  color: #fff;
+  font-family: 'VT323', monospace;
+  line-height: 1.4;
+}
+
+.rounded-rect.right .info-text h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 0 #505050;
+}
+
+.rounded-rect.right .info-text p {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.next-btn {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  font-size: 22px;
+  font-family: 'VT323', monospace;
+  color: #fff;
+  background: #fdbae8;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #505050;
+  transition: 0.15s ease;
+  text-decoration: none;   /* remove underline */
+  display: inline-block;
+}
+
+.next-btn:hover {
+  background: #feffcf;
+  color: #d182b8;
+  transform: translateX(-50%) scale(1.05);
+}
+
+.next-btn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+/* ======================
+   Sparkle effect
+====================== */
+.star {
+    position: absolute;
+    font-size: 50px;
+    color: rgb(244, 215, 51);
+    pointer-events: none;
+
+    transform: translate(-50%, -50%) scale(1);
+    animation: sparkle 2.2s ease-out forwards;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2) translateY(-30px);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

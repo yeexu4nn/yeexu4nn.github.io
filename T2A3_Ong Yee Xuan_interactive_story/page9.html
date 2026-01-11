@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Under The Spotlight: AI Safety Chat Quiz</title>
+
+  <!-- Pixel / retro font -->
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="page9.css">
+</head>
+<body>
+  <div class="quiz-frame">
+    <div class="quiz-shell">
+      <!-- Celebration / storm overlay lives INSIDE the shell -->
+      <!-- (JS will create .celebration-overlay here dynamically) -->
+
+      <!-- Header bar -->
+      <div class="quiz-header">
+        <div class="app-title">Under The Spotlight · AI Safety Check</div>
+        <div id="scorebar"></div>
+      </div>
+
+      <!-- Main area: Lumi panel + chat panel -->
+      <div class="quiz-main">
+        <!-- Lumi side -->
+        <div class="lumi-panel">
+          <div class="lumi-device">
+            <div class="lumi-avatar">
+              <img src="images/lumi.png" alt="Lumi">
+            </div>
+            <div class="lumi-name">Lumi</div>
+            <div id="lumi-react" class="lumi-react">
+              ✨ Let’s see how sharp your instincts are!
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat / Q+A area -->
+        <div class="chat-panel">
+          <div id="chat-area"></div>
+        </div>
+      </div>
+
+      <!-- Footer: status + next / restart -->
+      <div class="quiz-footer">
+        <div id="status-text" class="status-text">
+          Choose the safest reply.
+        </div>
+        <button id="nextBtn" class="next-btn" disabled>Next ⟶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound effects (put your own .mp3 files in same folder and rename if needed) -->
+  <audio id="sfx-correct" src="sound effects/correct.mp3" preload="auto"></audio>
+  <audio id="sfx-wrong" src="sound effects/wrong.mp3" preload="auto"></audio>
+
+  <script src="page9.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
